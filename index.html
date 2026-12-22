@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Clone Interface</title>
+    <meta name="description" content="A premium Gemini AI chat interface powered by Gemini 2.5 Flash">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- Import Map for OGL -->
+    <script type="importmap">
+      {
+        "imports": {
+          "ogl": "https://unpkg.com/ogl/dist/ogl.mjs"
+        }
+      }
+    </script>
+    <script src="lightning.js" defer></script>
+</head>
+<body>
+    <canvas id="lightning-canvas"></canvas>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <button id="new-chat-btn" class="new-chat-btn" title="New Chat">
+            <span class="material-icons-outlined">add</span>
+            <span>New Chat</span>
+        </button>
+        <label class="lang-exchange-toggle" title="Toggle Language Exchange Mode">
+            <input type="checkbox" id="lang-exchange-checkbox">
+            <span class="material-icons-outlined">language</span>
+            <span>Language Exchange Mode</span>
+        </label>
+        <div id="conn-status" class="conn-status" title="Backend Connection Status">
+            <span class="status-dot"></span>
+            <span class="status-text">Checking...</span>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="greeting-section">
+            <div class="greeting-row">
+                <span class="sparkle-icon">✨</span>
+                <span class="greeting-text">Hi vathsa</span>
+            </div>
+            <h1 class="main-heading">Where should we start?</h1>
+        </div>
+
+        <div class="input-area-wrapper">
+            <div id="file-preview-container" class="file-preview-container" style="display: none;">
+                <img id="file-preview-img" src="" alt="File Preview">
+                <span class="material-icons-outlined remove-file" id="remove-file-btn" title="Remove file">close</span>
+            </div>
+            <div class="input-container">
+                <input type="text" id="search-input" class="search-input" placeholder="Ask Gemini" autocomplete="off">
+            <div class="input-actions">
+                <div class="model-selector">
+                    <span>2.5 Flash</span>
+                    <span class="material-icons-outlined arrow-down">keyboard_arrow_down</span>
+                </div>
+                <input type="file" id="file-upload" accept="image/*,application/pdf,text/plain" style="display: none;">
+                <span id="news-btn" class="material-icons-outlined action-icon" title="Latest News">newspaper</span>
+                <span id="web-btn" class="material-icons-outlined action-icon" title="Browse Webpage">public</span>
+                <label for="file-upload" class="material-icons-outlined action-icon" title="Upload file">attach_file</label>
+                <span id="mic-btn" class="material-icons-outlined action-icon mic-icon" title="Use Microphone">mic</span>
+                <div id="url-input-overlay" class="url-input-overlay" style="display: none;">
+                    <input type="text" id="url-input" placeholder="Paste URL here..." autocomplete="off">
+                    <button id="url-submit-btn">Go</button>
+                    <span class="material-icons-outlined url-close" id="url-close-btn">close</span>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <!-- AI Response / Chat Area -->
+        <div id="response-container" class="response-container" style="display: none;">
+            <div id="chat-messages" class="chat-messages"></div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="pill-button"><span class="emoji">🖼️</span> Create image</button>
+            <button class="pill-button"><span class="emoji">🏏</span> Follow IPL</button>
+            <button class="pill-button"><span class="emoji">🎸</span> Create music</button>
+            <button class="pill-button">Create video</button>
+            <button class="pill-button">Help me learn</button>
+            <button class="pill-button">Boost my day</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
